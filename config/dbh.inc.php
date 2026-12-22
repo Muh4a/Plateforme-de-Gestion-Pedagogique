@@ -13,5 +13,5 @@ try {
         PDO::ERRMODE_EXCEPTION
     );
 } catch (PDOException $e) {
-    echo "Erreur de connexion: " . $e->getMessage();
+    throw $e;
 }

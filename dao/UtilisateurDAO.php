@@ -32,4 +32,25 @@ class UtilisateurDAO {
         }
         
     }
+
+    public function trouverParId(string $id) : ?Utilisateur {
+        $sql = "SELECT * FROM utilisateurs WHERE id = ?;";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$id]);
+        $donnees = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!$donnees) {
+            return null;
+        }
+        return new Utilisateur(
+            $donnees['id'],
+            $donnees['nom'],
+            $donnees['prenom'],
+            $donnees['identifiant_connexion'],
+            $donnees['mot_de_passe_hash'],
+            constant(Role::class . '::' . $donnees['role']),
+            $donnees['groupe_id'] !== null ? (int) $donnees['groupe_id'] : null,
+            constant(Statut::class . '::' . $donnees['statut'])
+        );
+    }
+    
 }
