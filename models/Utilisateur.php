@@ -1,5 +1,6 @@
 <?php
-require_once "Role.php";
+require_once __DIR__ . "/../enums/Role.php";
+require_once __DIR__ . "/../enums/Statut.php";
 class Utilisateur {
     private ?string $id;
     private string $nom;

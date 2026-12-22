@@ -1,9 +1,9 @@
 <?php
 
-require_once "Utilisateur.php";
-require_once "GenerateurIdentifiantUtilisateur.php";
-require_once "Role.php";
-require_once "Statut.php";
+require_once __DIR__ . "/../models/Utilisateur.php";
+require_once __DIR__ . "/../services/GenerateurIdentifiantUtilisateur.php";
+require_once __DIR__ . "/../enums/Role.php";
+require_once __DIR__ . "/../enums/Statut.php";
 
 class UtilisateurDAO {
     private PDO $pdo;

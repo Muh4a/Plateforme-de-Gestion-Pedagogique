@@ -1,5 +1,5 @@
 <?php
-require_once "Role.php";
+require_once __DIR__ . "/../enums/Role.php";
 class GenerateurIdentifiantUtilisateur {
     private PDO $pdo;
     public function __construct(PDO $pdo) {
