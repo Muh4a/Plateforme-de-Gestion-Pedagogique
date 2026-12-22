@@ -10,7 +10,7 @@ class Utilisateur {
     private Statut $statut;
     private ?int $groupeId;
     public function __construct(?string $id, string $nom, string $prenom, string $identifiantConnexion, string $motDePasseHash, Role $role, ?int $groupeId, Statut $statut) {
-        $this->setId($id);
+        $this->id = $id;
         $this->setNom($nom);
         $this->setPrenom($prenom);
         $this->setIdentifiantConnexion($identifiantConnexion);
@@ -21,9 +21,6 @@ class Utilisateur {
     }
     public function getId() : ?string {
         return $this->id;
-    }
-    public function setId(?string $id) : void {
-        $this->id = $id;
     }
     public function getNom() : string {
         return $this->nom;

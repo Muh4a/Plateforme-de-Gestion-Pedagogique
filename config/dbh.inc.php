@@ -1,9 +1,7 @@
 <?php
-
 $dsn = "mysql:host=localhost;dbname=gestion_pedagogique";
 $dbusername = "root";
 $dbpassword = "";
-
 try {
     $pdo = new PDO(
         $dsn,
