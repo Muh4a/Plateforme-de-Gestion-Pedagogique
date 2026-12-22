@@ -85,6 +85,6 @@ class Utilisateur {
         $this->setStatut(Statut::ACTIF);
     }
     public function desactiver() : void {
-        $this->setStatut(Statut::DESACTIVE);
+        $this->setStatut(Statut::INACTIF);
     }
 }

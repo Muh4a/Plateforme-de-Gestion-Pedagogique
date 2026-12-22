@@ -2,5 +2,5 @@
 
 enum Statut {
     case ACTIF;
-    case DESACTIVE;
+    case INACTIF;
 }
