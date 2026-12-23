@@ -84,4 +84,12 @@ class GroupeDAO {
             $groupe->getId()
         ]);
     }
+    public function supprimer(int $id): bool {
+        if (!$this->trouverParId($id)) {
+            return false;
+        }
+        $sql = "DELETE FROM groupes WHERE id = ?;";
+        $stmt = $this->pdo->prepare($sql);
+        return $stmt->execute([$id]);
+    }
 }
