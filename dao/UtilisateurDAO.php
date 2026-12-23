@@ -30,7 +30,6 @@ class UtilisateurDAO {
             }
             throw $e;
         }
-        
     }
 
     private function hydrater(array $donnees): Utilisateur {
