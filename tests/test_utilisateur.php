@@ -14,6 +14,14 @@ try {
     //     Role::ADMINISTRATEUR,
     //     null
     // );
+    // $utilisateur = $dao->creer(
+    //     "Professeur",
+    //     "TEST",
+    //     "prof_test",
+    //     password_hash("prod_test", PASSWORD_DEFAULT),
+    //     Role::PROFESSEUR,
+    //     null
+    // );
 
     // echo "Utilisateur créé avec succès !<br>";
     // echo "Identifiant : " . $utilisateur->getId() . "<br>";

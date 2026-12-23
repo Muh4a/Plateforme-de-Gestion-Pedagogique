@@ -20,11 +20,11 @@ class ModuleDAO {
             $module = new Module($id, $nom);
             $this->pdo->commit();
             return $module;
-        } catch (Throwable $e) {
+        } catch (Throwable $th) {
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
             }
-            throw $e;
+            throw $th;
         }
     }
     private function hydrater(array $donnees): Module {
