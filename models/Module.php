@@ -2,11 +2,9 @@
 class Module {
     private ?int $id;
     private string $nom;
-    private int $sectionId;
-    public function __construct(?int $id, string $nom, int $sectionId) {
+    public function __construct(?int $id, string $nom) {
         $this->id = $id;
         $this->setNom($nom);
-        $this->setSectionId($sectionId);
     }
     public function getId() : ?int {
         return $this->id;
@@ -20,14 +18,5 @@ class Module {
             throw new InvalidArgumentException("Nom module invalide !");
         }
         $this->nom = $nom;
-    }
-    public function getSectionId() : int {
-        return $this->sectionId;
-    }
-    public function setSectionId(int $sectionId) : void {
-        if ($sectionId <= 0) {
-            throw new InvalidArgumentException("Identifiant section invalide !");
-        }
-        $this->sectionId = $sectionId;
     }
 }
