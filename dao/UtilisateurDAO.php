@@ -66,12 +66,13 @@ class UtilisateurDAO {
     }
 
     public function modifier(Utilisateur $utilisateur): bool {
-        $sql = "UPDATE utilisateurs SET nom = ?, prenom = ?, identifiant_connexion = ?, statut = ? WHERE id = ?;";
+        $sql = "UPDATE utilisateurs SET nom = ?, prenom = ?, identifiant_connexion = ?, groupe_id = ?, statut = ? WHERE id = ?;";
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([
             $utilisateur->getNom(),
             $utilisateur->getPrenom(),
             $utilisateur->getIdentifiantConnexion(),
+            $utilisateur->getGroupeId(),
             $utilisateur->getStatut()->name,
             $utilisateur->getId()
         ]);

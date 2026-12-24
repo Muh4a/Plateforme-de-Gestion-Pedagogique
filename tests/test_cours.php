@@ -15,5 +15,5 @@ try {
     
 
 } catch (Throwable $th) {
-    htmlspecialchars($th->getMessage());
+    echo "Erreur : " . htmlspecialchars($e->getMessage());
 }
