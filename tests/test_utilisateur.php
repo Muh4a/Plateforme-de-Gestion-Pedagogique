@@ -18,9 +18,17 @@ try {
     //     "Professeur",
     //     "TEST",
     //     "prof_test",
-    //     password_hash("prod_test", PASSWORD_DEFAULT),
+    //     password_hash("prof_test", PASSWORD_DEFAULT),
     //     Role::PROFESSEUR,
     //     null
+    // );
+    // $utilisateur = $dao->creer(
+    //     "Etudiant",
+    //     "TEST",
+    //     "etudiant_test",
+    //     password_hash("etud_test", PASSWORD_DEFAULT),
+    //     Role::ETUDIANT,
+    //     3
     // );
 
     // echo "Utilisateur créé avec succès !<br>";
@@ -79,7 +87,14 @@ try {
 
     // echo "Nom après modification : " . $utilisateurVerifie->getNom();
 
-    $utilisateurs = $dao->listerParRole(Role::ADMINISTRATEUR);
+    // $utilisateurs = $dao->listerParRole(Role::ADMINISTRATEUR);
+    // foreach ($utilisateurs as $utilisateur) {
+    //     echo $utilisateur->getId() . " - ";
+    //     echo $utilisateur->getNom() . " ";
+    //     echo $utilisateur->getPrenom() . "<br>";
+    // }
+
+    $utilisateurs = $dao->listerTous();
     foreach ($utilisateurs as $utilisateur) {
         echo $utilisateur->getId() . " - ";
         echo $utilisateur->getNom() . " ";

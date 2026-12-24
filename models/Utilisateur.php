@@ -56,6 +56,9 @@ class Utilisateur {
         }
         $this->motDePasseHash = $motDePasseHash;
     }
+    public function verifierMotDePasse(string $motDePasse): bool {
+        return password_verify($motDePasse, $this->motDePasseHash);
+    }
     public function getRole() : Role {
         return $this->role;
     }
@@ -80,7 +83,6 @@ class Utilisateur {
         }
         $this->groupeId = $groupeId;
     }
-
     public function activer() : void {
         $this->setStatut(Statut::ACTIF);
     }

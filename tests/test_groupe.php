@@ -6,7 +6,7 @@ require_once __DIR__ . "/../dao/GroupeDAO.php";
 $dao = new GroupeDAO($pdo);
 
 try {
-    // $creationGroupe = $dao->creer("A", 1);
+    // $creationGroupe = $dao->creer("A", 2);
     // echo "Groupe créer avec succés";
 
     $groupes = $dao->trouverParNomEtSection("A", 1);
