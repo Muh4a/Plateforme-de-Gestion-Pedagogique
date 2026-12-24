@@ -1,0 +1,6 @@
+# Base de données
+/database/
+*.sql
+
+# Tests
+/tests/
