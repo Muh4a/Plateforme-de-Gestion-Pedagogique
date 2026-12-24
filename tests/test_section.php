@@ -9,7 +9,7 @@ try {
     // $section = $dao->creer("B");
     // echo 'Section créer';
     
-} catch (Throwable $e) {
-    echo "Erreur : " . htmlspecialchars($e->getMessage());
+} catch (Throwable $th) {
+    echo "Erreur : " . htmlspecialchars($th->getMessage());
 }
 

@@ -14,6 +14,6 @@ try {
     $modules = $dao->trouverParNom("PHP");
     echo "Identifiant : " . $modules->getId() . "<br/>";
     echo "Nom : " . $modules->getNom() . "<br/>";
-} catch (Throwable $e) {
-    echo "Erreur : " . htmlspecialchars($e->getMessage());
+} catch (Throwable $th) {
+    echo "Erreur : " . htmlspecialchars($th->getMessage());
 }

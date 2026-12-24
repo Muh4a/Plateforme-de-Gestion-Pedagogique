@@ -15,6 +15,6 @@ try {
     echo "Section : " . $groupes->getSectionId();
 
 
-} catch (Throwable $e) {
-    echo "Erreur : " . htmlspecialchars($e->getMessage());
+} catch (Throwable $th) {
+    echo "Erreur : " . htmlspecialchars($th->getMessage());
 }

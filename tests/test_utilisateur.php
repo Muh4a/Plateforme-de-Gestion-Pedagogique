@@ -86,6 +86,6 @@ try {
         echo $utilisateur->getPrenom() . "<br>";
     }
 
-} catch (Throwable $e) {
-    echo "Erreur : " . htmlspecialchars($e->getMessage());
+} catch (Throwable $th) {
+    echo "Erreur : " . htmlspecialchars($th->getMessage());
 }
