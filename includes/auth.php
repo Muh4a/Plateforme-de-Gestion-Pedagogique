@@ -11,7 +11,7 @@ function exigerRole(Role ...$roles): Utilisateur {
 
     if ($user === null || $user->getStatut() !== Statut::ACTIF) {
         session_unset();
-        header("Location: /login.php"); // adapte si le projet est dans un sous-dossier
+        header("Location: login.php");
         exit;
     }
     if ($roles && !in_array($user->getRole(), $roles, true)) {
