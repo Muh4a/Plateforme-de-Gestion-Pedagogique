@@ -1,0 +1,45 @@
+.pied {
+  margin-top: auto;
+}
+.actions a.bouton {
+  color: #fff;
+  margin-right: 0;
+}
+.intitule {
+  color: #376996;
+  margin-top: 4px;
+}
+
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid #c9d2e0;
+  border-radius: 8px;
+  resize: vertical;
+}
+.liste-supports {
+  list-style: none;
+}
+.liste-supports li {
+  margin-bottom: 4px;
+}
+.liste-supports a {
+  color: #376996;
+  font-weight: 600;
+  text-decoration: none;
+}
+.liste-supports small {
+  color: #6b7a90;
+}
+
+.titre-supports {
+  margin-top: 12px;
+  font-weight: 600;
+}
+.retirer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+}

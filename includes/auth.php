@@ -2,11 +2,18 @@
 session_start();
 require_once __DIR__ . "/../config/dbh.inc.php";
 require_once __DIR__ . "/../dao/UtilisateurDAO.php";
+require_once __DIR__ . "/acces_refuse.php";
 
 function cheminVersRacine(): string {
-    // includes/ est toujours directement sous le projet racine.
-    // Un "../" depuis includes/auth.php → racine du projet.
-    return "../";
+    // Racine du projet = dossier parent de includes/
+    $racine = realpath(__DIR__ . "/..");
+    // Dossier du script réellement exécuté (ex. .../admin/sections)
+    $dossier = dirname(realpath($_SERVER["SCRIPT_FILENAME"]));
+    // Partie du chemin située sous la racine
+    $relatif = trim(substr($dossier, strlen($racine)), DIRECTORY_SEPARATOR);
+
+    $profondeur = $relatif === "" ? 0 : substr_count($relatif, DIRECTORY_SEPARATOR) + 1;
+    return str_repeat("../", $profondeur);
 }
 
 function exigerRole(Role ...$roles): Utilisateur {
@@ -21,8 +28,7 @@ function exigerRole(Role ...$roles): Utilisateur {
         exit;
     }
     if ($roles && !in_array($user->getRole(), $roles, true)) {
-        http_response_code(403);
-        exit("Accès refusé.");
+        pageAccesRefuse($user->getRole());
     }
     return $user;
 }
