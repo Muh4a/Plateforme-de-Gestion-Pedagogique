@@ -8,7 +8,6 @@ $user = exigerRole(Role::ADMINISTRATEUR);
 $utilisateurs = (new UtilisateurDAO($pdo))->listerTous();
 $total = count($utilisateurs);
 
-// titre => [total, lien, couleur, icône]
 $cartes = [
     "Utilisateurs" => [$total, "utilisateurs/liste.php", "#2f6fe4", "👥"],
     "Sections" => [count((new SectionDAO($pdo))->listerTous()), "sections/index.php", "#2e9e6b", "🏫"],
@@ -17,7 +16,6 @@ $cartes = [
     "Affectations" => [count((new AffectationDAO($pdo))->listerTous()), "affectations/index.php", "#1f929c", "🔗"],
 ];
 
-// Répartition par rôle
 $roles = [
     "ETUDIANT" => ["Étudiants", "#2f6fe4"],
     "PROFESSEUR" => ["Professeurs", "#2e9e6b"],
@@ -49,7 +47,7 @@ require __DIR__ . "/../includes/header_admin.php";
 
 <div class="accueil">
     <section class="bienvenue">
-        <h1>Bonjour, <?= htmlspecialchars($user->getPrenom()) ?> 👋</h1>
+        <h1>Bonjour, <?= htmlspecialchars($user->getNom()) ?> 👋</h1>
         <p>Bienvenue sur votre plateforme de gestion pédagogique.</p>
     </section>
 
@@ -99,5 +97,8 @@ require __DIR__ . "/../includes/header_admin.php";
     </div>
 </div>
 </main>
-<footer class="pied">Institut National Spécialisé de Formation Professionnelle</footer>
-</body></html>
+<footer class="pied">
+    Institut National Spécialisé de Formation Professionnelle
+</footer>
+</body>
+</html>

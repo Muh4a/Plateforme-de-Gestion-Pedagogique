@@ -36,7 +36,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             password_hash($mdp, PASSWORD_DEFAULT),
             $roleChoisi, $groupeId
         );
-        header("Location: ../index.php");
+        header("Location: liste.php");
         exit;
     } catch (InvalidArgumentException $e) {
         $erreur = $e->getMessage();

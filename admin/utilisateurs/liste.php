@@ -1,9 +1,9 @@
 <?php
 require_once __DIR__ . "/../../includes/auth.php";
+require_once __DIR__ . "/../../dao/UtilisateurDAO.php";
 $user = exigerRole(Role::ADMINISTRATEUR);
 $_SESSION["csrf"] ??= bin2hex(random_bytes(32));
-
-$utilisateurs = (new UtilisateurDAO($pdo))->listerTous();
+$dao = new UtilisateurDAO($pdo);
 
 $colonnes = [
     "id"          => ["ID", fn($u) => $u->getId()],
@@ -17,8 +17,61 @@ $colonnes = [
 $q = is_string($_GET["q"] ?? null) ? trim($_GET["q"]) : "";
 $tri = is_string($_GET["tri"] ?? null) && isset($colonnes[$_GET["tri"]]) ? $_GET["tri"] : "id";
 $ordre = ($_GET["ordre"] ?? "") === "desc" ? "desc" : "asc";
+$params = ["q" => $q, "tri" => $tri, "ordre" => $ordre];
 
-// Recherche dans toutes les colonnes
+$erreur = null;
+$saisie = null;
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $jeton = $_POST["csrf"] ?? "";
+    if (!is_string($jeton) || !hash_equals($_SESSION["csrf"], $jeton)) {
+        http_response_code(403);
+        exit("Requête invalide.");
+    }
+    $lirePost = fn($cle) => is_string($_POST[$cle] ?? null) ? trim($_POST[$cle]) : "";
+    $saisie = [];
+    foreach (["id", "nom", "prenom", "identifiant", "groupe"] as $cle) {
+        $saisie[$cle] = $lirePost($cle);
+    }
+
+    $cible = $dao->trouverParId($saisie["id"]);
+    if (!$cible) {
+        http_response_code(404);
+        exit("Utilisateur introuvable.");
+    }
+    $saisie["etudiant"] = $cible->getRole() === Role::ETUDIANT;
+
+    try {
+        foreach (["nom", "prenom", "identifiant"] as $cle) {
+            if (mb_strlen($saisie[$cle]) > 100) {
+                throw new InvalidArgumentException("Un champ est trop long.");
+            }
+        }
+        $cible->setNom($saisie["nom"]);
+        $cible->setPrenom($saisie["prenom"]);
+        $cible->setIdentifiantConnexion($saisie["identifiant"]);
+        if ($saisie["etudiant"]) {
+            $cible->setGroupeId((int) $saisie["groupe"] ?: null);
+        }
+        $dao->modifier($cible);
+        header("Location: ?" . http_build_query($params), true, 303);
+        exit;
+    } catch (InvalidArgumentException $e) {
+        $erreur = $e->getMessage();
+    } catch (PDOException $e) {
+        $code = $e->errorInfo[1] ?? null;
+        if ($code === 1062) {
+            $erreur = "Cet identifiant de connexion existe déjà.";
+        } elseif ($code === 1452) {
+            $erreur = "Ce groupe n'existe pas.";
+        } else {
+            throw $e;
+        }
+    }
+}
+
+$utilisateurs = $dao->listerTous();
+
 if ($q !== "") {
     $utilisateurs = array_filter($utilisateurs, function ($u) use ($colonnes, $q) {
         foreach ($colonnes as [, $valeur]) {
@@ -28,7 +81,6 @@ if ($q !== "") {
     });
 }
 
-// Tri
 $valeur = $colonnes[$tri][1];
 usort($utilisateurs, fn($a, $b) =>
     strnatcasecmp($valeur($a), $valeur($b)) * ($ordre === "asc" ? 1 : -1));
@@ -37,7 +89,7 @@ $base = "../";
 $actif = "utilisateurs";
 require __DIR__ . "/../../includes/header_admin.php";
 ?>
-<link rel="stylesheet" href="../../assets/utilisateurs.css">
+<link rel="stylesheet" href="../../assets/listes.css?v=<?= filemtime(__DIR__ . "/../../assets/listes.css") ?>">
 
 <div class="page">
     <div class="titre">
@@ -50,7 +102,7 @@ require __DIR__ . "/../../includes/header_admin.php";
         <input type="hidden" name="tri" value="<?= $tri ?>">
         <input type="hidden" name="ordre" value="<?= $ordre ?>">
         <button>Rechercher</button>
-        <?php if ($q !== ""): ?><a href="liste.php">Effacer</a><?php endif; ?>
+        <?php if ($q !== ""): ?><a href="?">Effacer</a><?php endif; ?>
     </form>
 
     <div class="tableau">
@@ -79,17 +131,21 @@ require __DIR__ . "/../../includes/header_admin.php";
                         </td>
                     <?php endforeach; ?>
                     <td class="actions">
-                        <a href="#">Modifier</a>
+                        <button type="button" class="modifier"
+                                data-id="<?= htmlspecialchars($u->getId()) ?>"
+                                data-nom="<?= htmlspecialchars($u->getNom()) ?>"
+                                data-prenom="<?= htmlspecialchars($u->getPrenom()) ?>"
+                                data-identifiant="<?= htmlspecialchars($u->getIdentifiantConnexion()) ?>"
+                                data-groupe="<?= $u->getGroupeId() ?>"
+                                data-etudiant="<?= $u->getRole() === Role::ETUDIANT ? "1" : "" ?>">Modifier</button>
                         <?php if ($u->getId() !== $user->getId()): ?>
                             <?php $actifCompte = $u->getStatut() === Statut::ACTIF; ?>
-                            <form method="post" action="statut.php">
-                                <input type="hidden" name="csrf" value="<?= $_SESSION["csrf"] ?>">
-                                <input type="hidden" name="id" value="<?= htmlspecialchars($u->getId()) ?>">
-                                <button name="action" value="<?= $actifCompte ? "desactiver" : "activer" ?>"
-                                        class="<?= $actifCompte ? "danger" : "" ?>">
-                                    <?= $actifCompte ? "Désactiver" : "Activer" ?>
-                                </button>
-                            </form>
+                            <button type="button" class="statut <?= $actifCompte ? "danger" : "" ?>"
+                                    data-id="<?= htmlspecialchars($u->getId()) ?>"
+                                    data-nom="<?= htmlspecialchars($u->getPrenom() . " " . $u->getNom()) ?>"
+                                    data-action="<?= $actifCompte ? "desactiver" : "activer" ?>">
+                                <?= $actifCompte ? "Désactiver" : "Activer" ?>
+                            </button>
                         <?php endif; ?>
                     </td>
                 </tr>
@@ -99,7 +155,76 @@ require __DIR__ . "/../../includes/header_admin.php";
             <?php endif; ?>
         </table>
     </div>
+
+    <dialog class="modal" id="modal-modifier">
+        <form method="post">
+            <h2>Modifier l'utilisateur</h2>
+            <?php if ($erreur): ?>
+                <p role="alert"><?= htmlspecialchars($erreur) ?></p>
+            <?php endif; ?>
+            <input type="hidden" name="csrf" value="<?= $_SESSION["csrf"] ?>">
+            <input type="hidden" name="id">
+            <label>Nom <input class="champ" name="nom" maxlength="100" required></label>
+            <label>Prénom <input class="champ" name="prenom" maxlength="100" required></label>
+            <label>Identifiant <input class="champ" name="identifiant" maxlength="100" required></label>
+            <label class="groupe">N° du groupe <input class="champ" type="number" name="groupe" min="1" required></label>
+            <div class="modal-boutons">
+                <button type="button" class="annuler">Annuler</button>
+                <button class="bouton">Enregistrer</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="modal" id="modal-statut">
+        <form method="post" action="statut.php">
+            <h2>Attention</h2>
+            <p></p>
+            <input type="hidden" name="csrf" value="<?= $_SESSION["csrf"] ?>">
+            <input type="hidden" name="id">
+            <div class="modal-boutons">
+                <button type="button" class="annuler">Annuler</button>
+                <button class="bouton" name="action">Confirmer</button>
+            </div>
+        </form>
+    </dialog>
 </div>
+
+<script>
+const modalModifier = document.getElementById("modal-modifier");
+const modalStatut = document.getElementById("modal-statut");
+
+function ouvrirModification(d) {
+    for (const nom of ["id", "nom", "prenom", "identifiant", "groupe"]) {
+        modalModifier.querySelector(`[name="${nom}"]`).value = d[nom] ?? "";
+    }
+    const etudiant = Boolean(d.etudiant);
+    modalModifier.querySelector(".groupe").hidden = !etudiant;
+    modalModifier.querySelector('[name="groupe"]').disabled = !etudiant;
+    modalModifier.showModal();
+}
+
+document.querySelectorAll(".actions .modifier").forEach(b =>
+    b.addEventListener("click", () => ouvrirModification(b.dataset)));
+
+document.querySelectorAll(".actions .statut").forEach(b =>
+    b.addEventListener("click", () => {
+        const { id, nom, action } = b.dataset;
+        modalStatut.querySelector('[name="id"]').value = id;
+        modalStatut.querySelector("p").textContent =
+            `Voulez-vous ${action === "activer" ? "activer" : "désactiver"} le compte de ${nom} ?`;
+        const confirmer = modalStatut.querySelector('[name="action"]');
+        confirmer.value = action;
+        confirmer.classList.toggle("rouge", action === "desactiver");
+        modalStatut.showModal();
+    }));
+
+document.querySelectorAll(".modal .annuler").forEach(b =>
+    b.addEventListener("click", () => b.closest("dialog").close()));
+
+<?php if ($erreur): ?>
+ouvrirModification(<?= json_encode($saisie, JSON_HEX_TAG) ?>);
+<?php endif; ?>
+</script>
 </main>
 </body>
 </html>

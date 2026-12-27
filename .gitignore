@@ -1,6 +1,6 @@
-# Base de données
-/database/
-*.sql
+# # Base de données
+# /database/
+# *.sql
 
-# Tests
-/tests/
+# # Tests
+# /tests/

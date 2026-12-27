@@ -117,3 +117,85 @@
 .actions button.danger {
   color: #b4232c;
 }
+.champ {
+  width: 100%;
+  max-width: 320px;
+  padding: 6px 10px;
+  font: inherit;
+  color: inherit;
+  border: 1px solid #1f487e;
+  border-radius: 8px;
+}
+.tableau tr.en-edition td {
+  background: #eef4fc;
+}
+.tableau tr.a-supprimer td {
+  background: #fdecec;
+}
+.actions span {
+  margin-right: 12px;
+  color: #a5242b;
+  font-weight: 700;
+}
+.actions form {
+  margin-right: 12px;
+}
+[role="alert"] {
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  color: #a5242b;
+  background: #fde4e4;
+  border-radius: 8px;
+}
+.modal {
+  margin: auto;
+  width: min(420px, 92vw);
+  padding: 24px;
+  color: #1d3461;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 16px 48px #1d346140;
+}
+.modal::backdrop {
+  background: #1d346180;
+}
+.modal h2 {
+  margin-top: 0;
+}
+.modal .champ {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  font: inherit;
+  border: 1px solid #c9d2e0;
+  border-radius: 8px;
+}
+.modal-boutons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+.modal .annuler {
+  padding: 10px 18px;
+  font: inherit;
+  background: #f4f6fa;
+  border: 1px solid #c9d2e0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.bouton.rouge {
+  background: #b4232c;
+}
+.actions button.modifier {
+  color: #376996;
+  margin-right: 12px;
+}
+.modal label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.modal label[hidden] {
+  display: none;
+}
