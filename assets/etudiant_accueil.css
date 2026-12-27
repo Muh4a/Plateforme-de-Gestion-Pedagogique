@@ -1,0 +1,29 @@
+
+.pied {
+  margin-top: auto;
+}
+
+.actions a.bouton {
+  color: #fff;
+  margin-right: 0;
+}
+
+.intitule {
+  color: #376996;
+  margin-top: 4px;
+}
+
+.liste-supports {
+  list-style: none;
+}
+.liste-supports li {
+  margin-bottom: 4px;
+}
+.liste-supports a {
+  color: #376996;
+  font-weight: 600;
+  text-decoration: none;
+}
+.liste-supports small {
+  color: #6b7a90;
+}

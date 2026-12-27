@@ -1,6 +1,14 @@
-# # Base de données
-# /database/
-# *.sql
+config/dbh.inc.php
 
-# # Tests
-# /tests/
+
+storage/supports/*
+!storage/supports/.gitkeep
+
+tests/
+
+# Système, éditeurs, journaux
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
