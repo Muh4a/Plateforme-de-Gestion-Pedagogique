@@ -3,6 +3,12 @@ session_start();
 require_once __DIR__ . "/../config/dbh.inc.php";
 require_once __DIR__ . "/../dao/UtilisateurDAO.php";
 
+function cheminVersRacine(): string {
+    // includes/ est toujours directement sous le projet racine.
+    // Un "../" depuis includes/auth.php → racine du projet.
+    return "../";
+}
+
 function exigerRole(Role ...$roles): Utilisateur {
     global $pdo;
 
@@ -11,7 +17,7 @@ function exigerRole(Role ...$roles): Utilisateur {
 
     if ($user === null || $user->getStatut() !== Statut::ACTIF) {
         session_unset();
-        header("Location: login.php");
+        header("Location: " . cheminVersRacine() . "login.php");
         exit;
     }
     if ($roles && !in_array($user->getRole(), $roles, true)) {

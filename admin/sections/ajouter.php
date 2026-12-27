@@ -37,28 +37,29 @@ $actif = "sections";
 require __DIR__ . "/../../includes/header_admin.php";
 ?>
 <link rel="stylesheet" href="../../assets/listes.css?v=<?= filemtime(__DIR__ . "/../../assets/listes.css") ?>">
-<link rel="stylesheet" href="../../assets/sections_ajouter.css?v=<?= filemtime(__DIR__ . "/../../assets/sections_ajouter.css") ?>">
+<link rel="stylesheet" href="../../assets/ajouter.css?v=<?= filemtime(__DIR__ . "/../../assets/ajouter.css") ?>">
 
-<div class="page">
+<div class="page-form etroite">
     <div class="titre">
         <h1>Ajouter une section</h1>
-        <a href="index.php">← Retour à la liste</a>
     </div>
 
-    <form class="formulaire" method="post">
-        <?php if ($erreur): ?>
-            <p role="alert"><?= htmlspecialchars($erreur) ?></p>
-        <?php endif; ?>
+    <?php if ($erreur): ?>
+        <p role="alert"><?= htmlspecialchars($erreur) ?></p>
+    <?php endif; ?>
 
+    <form class="formulaire" method="post">
         <input type="hidden" name="csrf" value="<?= $_SESSION["csrf"] ?>">
 
-        <label for="nom">Nom de la section</label>
-        <input id="nom" type="text" name="nom" maxlength="100" required autofocus
-               value="<?= htmlspecialchars($nom) ?>">
+        <label>
+            Nom de la section
+            <input type="text" name="nom" maxlength="100" required autofocus
+                   value="<?= htmlspecialchars($nom) ?>">
+        </label>
 
-        <div class="formulaire-boutons">
+        <div class="boutons">
             <a href="index.php">Annuler</a>
-            <button class="bouton">Ajouter</button>
+            <button type="submit">Ajouter</button>
         </div>
     </form>
 </div>

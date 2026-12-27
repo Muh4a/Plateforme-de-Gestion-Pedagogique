@@ -1,9 +1,13 @@
 <?php
 require_once __DIR__ . "/../../includes/auth.php";
 require_once __DIR__ . "/../../dao/UtilisateurDAO.php";
+require_once __DIR__ . "/../../dao/GroupeDAO.php";
+require_once __DIR__ . "/../../dao/SectionDAO.php";
 $user = exigerRole(Role::ADMINISTRATEUR);
 $_SESSION["csrf"] ??= bin2hex(random_bytes(32));
 $dao = new UtilisateurDAO($pdo);
+$daoSections = new SectionDAO($pdo);
+$groupes = (new GroupeDAO($pdo))->listerTous();
 
 $colonnes = [
     "id"          => ["ID", fn($u) => $u->getId()],
@@ -167,7 +171,15 @@ require __DIR__ . "/../../includes/header_admin.php";
             <label>Nom <input class="champ" name="nom" maxlength="100" required></label>
             <label>Prénom <input class="champ" name="prenom" maxlength="100" required></label>
             <label>Identifiant <input class="champ" name="identifiant" maxlength="100" required></label>
-            <label class="groupe">N° du groupe <input class="champ" type="number" name="groupe" min="1" required></label>
+            <label class="groupe">Groupe
+                <select class="champ" name="groupe" required>
+                    <?php foreach ($groupes as $g): ?>
+                        <option value="<?= (int) $g->getId() ?>">
+                            <?= htmlspecialchars($daoSections->trouverParId($g->getSectionId())->getNom() . " / " . $g->getNom()) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
             <div class="modal-boutons">
                 <button type="button" class="annuler">Annuler</button>
                 <button class="bouton">Enregistrer</button>
